@@ -25,11 +25,11 @@
   <main class="container page">
     <p class="eyebrow">Privacy</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: 16 April 2026</p>
+    <p class="meta">Last updated: 20 December 2026</p>
 
     <section class="content-block">
       <h2>Who we are</h2>
-      <p>ExplainMe is a parent-focused app for managing family setup, child profiles, check-ins, reflections, routines, and insights.</p>
+      <p>ExplainMe Limited runs ExplainMe. It is a parent-focused app for managing family setup, child profiles, check-ins, reflections, routines, and insights.</p>
       <p>For privacy questions, contact <a href="mailto:support@explainme.co.uk">support@explainme.co.uk</a>.</p>
     </section>
 
@@ -64,6 +64,25 @@
         <li>RevenueCat, for subscription management and entitlement handling</li>
         <li>Microsoft Azure, for backend hosting, data storage, and application monitoring</li>
       </ul>
+    </section>
+
+    <section class="content-block">
+      <h2>How we measure app use</h2>
+      <p>We use product analytics to understand which features people use and where setup is difficult. When you are signed in, events such as creating a family or completing setup can include account, device, session, family or child identifiers.</p>
+      <p>In development builds, testers can choose to share setup counts before signing in. This is off by default. On the welcome screen, open <strong>DEV setup analytics</strong> and use <strong>Share setup counts</strong> to turn sharing on or off. You can use the app either way.</p>
+      <p>If you opt in, we count the first time you enable sharing on that installation, starts and finishes of the sample demo, and Apple sign-in attempts, cancellations and failures. We send only the action name to our service for these counts. We leave out answers, account and device identifiers, names and email addresses. Sharing ends when you leave the welcome screen to finish signing in. Turning it off stops future counts. We cannot single out your contribution to a combined total.</p>
+    </section>
+
+    <section class="content-block">
+      <h2>Technical logs and approximate location</h2>
+      <p>We use Microsoft Azure to keep ExplainMe running, prevent misuse and diagnose problems. When the app contacts us, including during setup, Azure processes your IP address. Its monitoring service can use that address to estimate your city, region and country. This estimate does not use your phone’s GPS.</p>
+      <p>We have configured Azure Monitor to clear these location fields and mask IP addresses before storing new Application Insights records. We still keep technical details such as the time, the operation requested and whether it succeeded.</p>
+      <p>Records stored before the filters take effect can contain approximate location until they expire. We keep Application Insights monitoring records for 90 days. Family check-ins and account data have separate retention periods.</p>
+    </section>
+
+    <section class="content-block">
+      <h2>Subscription services and country</h2>
+      <p>We use RevenueCat to manage subscription access. We send it an account identifier so it can match purchases to your account. RevenueCat can estimate your country from your IP address and keep that country with your customer profile for subscription reporting. It discards the IP address after estimating the country. This is separate from Azure monitoring.</p>
     </section>
 
     <section class="content-block">

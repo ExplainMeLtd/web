@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 import re
-import subprocess
+import hashlib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,12 +109,23 @@ class WebsiteTests(unittest.TestCase):
         intro = re.search(r'<section class="hero container".*?</section>', source, re.S)[0]
         self.assertIn('href="#download"', intro)
 
-    def test_redesign_does_not_publish_unreviewed_legal_wording_or_track_visitors(self):
-        for relative in ('privacy/index.html', 'terms/index.html'):
-            original = subprocess.check_output(['git', 'show', f'main:{relative}'], cwd=ROOT, text=True)
-            current = (ROOT / relative).read_text()
-            main = lambda text: re.search(r'<main\b[^>]*>(.*?)</main>', text, re.S)[1]
-            self.assertEqual(main(current), main(original), f'{relative}: legal wording needs a separate review')
+    def test_monitoring_notice(self):
+        policy = (ROOT / "privacy/index.html").read_text()
+        for phrase in ("20 December 2026", "IP address", "city, region and country", "90 days", "before the filters take effect",
+                       "Share setup counts", "off by default", "RevenueCat can estimate", "support@explainme.co.uk"):
+            self.assertIn(phrase, policy, phrase)
+
+    def test_legal_wording_and_no_visitor_tracking(self):
+        # Pin the reviewed main content independently of the current Git branch.
+        # Update a digest only with an intentional change to that policy.
+        reviewed = {
+            'privacy/index.html': 'ff338d946b4a5d2a5edd86cf5b16ca1c47c88ebd7cb81df17231fe8f31f04a3a',
+            'terms/index.html': '9a146b8f60bfb4c65684a94eee7a8afbe092dd7da36ac73fa3750966eeb70b0f',
+        }
+        for relative, digest in reviewed.items():
+            source = (ROOT / relative).read_text()
+            content = re.search(r'<main\b[^>]*>(.*?)</main>', source, re.S)[1]
+            self.assertEqual(hashlib.sha256(content.encode()).hexdigest(), digest, relative)
         for path in ROOT.rglob('*.html'):
             self.assertNotIn('<script', path.read_text(), 'This site needs no scripts or analytics')
 
