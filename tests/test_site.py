@@ -21,6 +21,16 @@ class Page(HTMLParser):
 
 
 class WebsiteTests(unittest.TestCase):
+    def test_home_screens_use_noah_sample(self):
+        images = [a for tag, a in Page((ROOT / 'index.html').read_text()).elements if tag == 'img']
+        for role in ('teen', 'guardian'):
+            src = f'/assets/screens/noah-{role}-home.webp'
+            with self.subTest(role=role):
+                self.assertTrue((ROOT / src.lstrip('/')).is_file())
+                screen, = [img for img in images if img.get('src') == src]
+                self.assertIn('Noah', screen['alt'])
+
+
     def test_app_logo_on_every_page(self):
         logo = '/assets/explainme-app-logo.png'
         for path in [ROOT / 'index.html', *ROOT.glob('*/index.html'), ROOT / 'scripts/social-card.html']:

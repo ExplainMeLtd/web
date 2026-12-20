@@ -24,8 +24,8 @@ This is a review candidate, not the deployed explainme.co.uk website. Based on `
 ## Assets and provenance
 
 - Existing ExplainMe brand mark/favicons reused from the original unpublished website assets; app icon cross-checked against the iOS app's current icon. Original assets are not modified.
-- Screenshots are unedited copies of the already public ExplainMe Family App Store screenshots, downloaded 30 October 2026. They show the published example profile, not a new capture of live family data. `guardian-home.webp` is guardian Home, `insights.webp` is weekly insights, `teen-home.webp` is Teen Trust Home, `em-reflection.webp` is the teen reflection/sharing screen. A gallery screenshot is not a routines screen.
-- Screenshot source: https://apps.apple.com/gb/app/explainme-family/id6760954081 (Apple-hosted PurpleSource assets). This does not claim those screenshots represent every newer development feature.
+- The teen home, guardian home and weekly insights images come from the ExplainMe promo’s iPhone simulator recordings with fictional Noah data. The 436 × 948 frames are encoded as WebP.
+- The reflection screen (`em-reflection.webp`) comes from the [public App Store listing](https://apps.apple.com/gb/app/explainme-family/id6760954081) captured on 30 October 2026.
 - Badge: https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg ; guidance: https://developer.apple.com/app-store/marketing/guidelines/ . Artwork is unmodified, minimum dimensions and clear space retained; one badge is used.
 - DM Sans and Lora: Google Fonts, local WOFF2 subsets with OFL licences in `assets/fonts/`. No Google font requests are made by visitors.
 - `scripts/social-card.html` is source for the local 1200×630 sharing artwork screenshot, excluded from Pages output. `assets/social-card.jpg` is JPEG, matching its extension.
