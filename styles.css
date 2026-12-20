@@ -131,21 +131,7 @@ ol {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -1px;
-  line-height: 1;
-}
-.brand:hover {
-  text-decoration: none;
-}
-.brand img {
-  border-radius: 12px;
   flex-shrink: 0;
-}
-.brand-dot {
-  color: #847199;
 }
 .nav-links {
   display: flex;
@@ -1212,14 +1198,8 @@ ol {
     min-height: 75px;
     gap: 10px;
   }
-  .brand {
-    font-size: 22px;
-    gap: 7px;
-  }
   .brand img {
-    width: 35px;
-    height: 35px;
-    border-radius: 9px;
+    width: 90px;
   }
   .button-small {
     min-height: 44px;
@@ -1651,13 +1631,6 @@ ol {
   }
   .hero-actions .text-link {
     font-size: 11px;
-  }
-  .brand {
-    font-size: 20px;
-  }
-  .brand img {
-    width: 32px;
-    height: 32px;
   }
   .button-small {
     font-size: 10px;

@@ -21,6 +21,17 @@ class Page(HTMLParser):
 
 
 class WebsiteTests(unittest.TestCase):
+    def test_app_logo_on_every_page(self):
+        logo = '/assets/explainme-app-logo.png'
+        for path in [ROOT / 'index.html', *ROOT.glob('*/index.html'), ROOT / 'scripts/social-card.html']:
+            source = path.read_text()
+            with self.subTest(page=path):
+                self.assertGreater(source.count('class="brand"'), 0)
+                self.assertEqual(source.count('src="' + logo + '"'), source.count('class="brand"'))
+                self.assertNotIn('brand-dot', source)
+        self.assertTrue((ROOT / logo.lstrip('/')).is_file())
+
+
     def test_watch_page_plays_locally_and_links_to_iphone_app(self):
         self.assertIn('href="/watch/"', (ROOT / 'index.html').read_text())
         source = (ROOT / 'watch/index.html').read_text()
