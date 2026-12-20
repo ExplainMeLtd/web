@@ -1729,3 +1729,76 @@ ol {
     display: none;
   }
 }
+
+/* Noah’s story */
+.film {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 22px 5%;
+  padding-block: clamp(56px, 8vw, 116px);
+}
+.film h1 {
+  margin-top: 16px;
+}
+.film h1 em {
+  display: block;
+}
+.film video {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--ink);
+}
+.film video:fullscreen {
+  border-radius: 0;
+  height: 100%;
+}
+.film .app-store-badge {
+  margin-top: 8px;
+  vertical-align: top;
+}
+.film-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 24px;
+  font-size: 14px;
+}
+.film-note p {
+  max-width: 64ch;
+}
+@media (max-width: 860px) {
+  .film {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    max-width: 640px;
+    padding-block: 32px 48px;
+  }
+  .film h1 {
+    font-size: clamp(36px, 8vw, 52px);
+    letter-spacing: -1.6px;
+    margin-top: 8px;
+  }
+  .film h1 em {
+    display: inline;
+  }
+  .film video {
+    border-radius: 16px;
+  }
+  .film .lead {
+    margin-inline: auto;
+    line-height: 1.55;
+  }
+  .film-note {
+    margin-top: 6px;
+    flex-direction: column;
+  }
+}

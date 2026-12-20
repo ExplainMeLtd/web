@@ -2,7 +2,7 @@
 
 A lightweight, mobile-first website for ExplainMe Family, an iPhone app for everyday reflection and family communication.
 
-Public routes: `/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS only, with local assets and native FAQ disclosures. No JavaScript, build framework, forms or analytics.
+Public routes: `/`, `/watch/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS only, with local assets and native FAQ disclosures. No JavaScript, build framework, forms or analytics.
 
 ## Preview and validation
 

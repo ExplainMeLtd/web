@@ -21,6 +21,27 @@ class Page(HTMLParser):
 
 
 class WebsiteTests(unittest.TestCase):
+    def test_watch_page_plays_locally_and_links_to_iphone_app(self):
+        self.assertIn('href="/watch/"', (ROOT / 'index.html').read_text())
+        source = (ROOT / 'watch/index.html').read_text()
+        elements = Page(source).elements
+        video, = [attrs for tag, attrs in elements if tag == 'video']
+        for key in ('controls', 'playsinline'):
+            self.assertIn(key, video)
+        self.assertNotIn('autoplay', video)
+        self.assertEqual(video['preload'], 'none')
+        for key in ('src', 'poster'):
+            self.assertTrue(video[key].startswith('/assets/'))
+            self.assertTrue((ROOT / video[key].lstrip('/')).is_file())
+        track, = [a for tag, a in elements if tag == 'track' and a.get('kind') == 'captions']
+        self.assertEqual(track['srclang'], 'en')
+        captions = (ROOT / track['src'].lstrip('/')).read_text()
+        self.assertTrue(captions.startswith('WEBVTT'))
+        self.assertIn('Download ExplainMe', captions)
+        self.assertIn(f'href="{STORE}"', source)
+        self.assertIn('https://explainme.co.uk/watch/', source)
+        self.assertIn('iOS 27', source)
+
     def test_download_actions_reach_the_iphone_app(self):
         page = Page((ROOT / 'index.html').read_text())
         links = [attrs for tag, attrs in page.elements if tag == 'a' and attrs.get('href') == STORE]
