@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn off feedback invitations</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action https://api.explainme.co.uk; base-uri 'none'; object-src 'none'">
+  <script defer src="/unsubscribe/token.js"></script>
+  <link rel="icon" type="image/png" href="/assets/favicon-32x32.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="ExplainMe home"><img src="/assets/explainme-app-logo.png" width="108" height="72" alt="" /></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <a class="button button-small" href="/">Back to ExplainMe <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="container page">
+    <p class="eyebrow">Email preferences</p>
+    <h1>Turn off feedback invitations?</h1>
+    <section class="content-block">
+      <p>This stops future invitations to share feedback. Your app access, subscription and support requests stay the same.</p>
+      <form method="post" action="https://api.explainme.co.uk/api/v1/feedback/unsubscribe">
+        <input id="token" type="hidden" name="token">
+        <button id="confirm" class="button" disabled>Turn off feedback invitations</button>
+      </form>
+      <p id="missing">Open the complete link in your email with JavaScript enabled, or go to Settings → Help &amp; feedback in ExplainMe.</p>
+      <p>Need help? Email <a href="mailto:support@explainme.co.uk">support@explainme.co.uk</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
