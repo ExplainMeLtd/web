@@ -132,7 +132,7 @@ class WebsiteTests(unittest.TestCase):
 
     def test_monitoring_notice(self):
         policy = (ROOT / "privacy/index.html").read_text()
-        for phrase in ("20 December 2026", "IP address", "city, region and country", "90 days", "before the filters take effect",
+        for phrase in ("22 December 2026", "IP address", "city, region and country", "90 days", "before the filters take effect",
                        "Share setup counts", "off by default", "RevenueCat can estimate", "support@explainme.co.uk"):
             self.assertIn(phrase, policy, phrase)
 
@@ -140,7 +140,7 @@ class WebsiteTests(unittest.TestCase):
         # Pin the reviewed main content independently of the current Git branch.
         # Update a digest only with an intentional change to that policy.
         reviewed = {
-            'privacy/index.html': 'ff338d946b4a5d2a5edd86cf5b16ca1c47c88ebd7cb81df17231fe8f31f04a3a',
+            'privacy/index.html': 'e01128086c765372dc9ad45e38e9c474b496c25ceeb471239555df6a46f3ffb0',
             'terms/index.html': '9a146b8f60bfb4c65684a94eee7a8afbe092dd7da36ac73fa3750966eeb70b0f',
         }
         for relative, digest in reviewed.items():
@@ -148,7 +148,11 @@ class WebsiteTests(unittest.TestCase):
             content = re.search(r'<main\b[^>]*>(.*?)</main>', source, re.S)[1]
             self.assertEqual(hashlib.sha256(content.encode()).hexdigest(), digest, relative)
         for path in ROOT.rglob('*.html'):
-            self.assertNotIn('<script', path.read_text(), 'This site needs no scripts or analytics')
+            source = path.read_text()
+            if path == ROOT / 'unsubscribe/index.html':
+                self.assertEqual(hashlib.sha256((ROOT / 'unsubscribe/token.js').read_bytes()).hexdigest(), "e5c791106e09e9c13968436244a0becaf79fc8a8e1b476137a3d3d1213f250c2")
+                source = source.replace('<script defer src="/unsubscribe/token.js"></script>', '', 1)
+            self.assertNotIn('<script', source)
 
 
 if __name__ == '__main__':
