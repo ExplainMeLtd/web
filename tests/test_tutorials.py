@@ -4,9 +4,18 @@ from test_site import Page, ROOT
 
 
 class Tutorials(unittest.TestCase):
+    def test_teen_guides_use_isla(self):
+        for slug in ('isla', 'teens'):
+            captions = (ROOT / f'assets/tutorials/{slug}.vtt').read_text()
+            self.assertIn('Isla', captions)
+            self.assertNotIn('Maya', captions)
+        legacy = (ROOT / 'tutorials/maya/index.html').read_text()
+        self.assertIn('content="0;url=/tutorials/isla/"', legacy)
+        self.assertIn('href="/tutorials/isla/"', legacy)
+
     def test_self_hosted_guides(self):
         self.assertIn('href="/tutorials/"', (ROOT / "index.html").read_text().split("<main")[1].split("</main>")[0])
-        pages = list((ROOT / 'tutorials').rglob('index.html'))
+        pages = set((ROOT / 'tutorials').rglob('index.html')) - {ROOT / 'tutorials/maya/index.html'}
         self.assertEqual(len(pages), 6)
         sources = set()
         for path in pages:

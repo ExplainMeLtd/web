@@ -17,8 +17,8 @@ guides = [
     ('teens', 'Introducing Teen Trust', '1:30',
      'Give your teen space to explore on their own and explain what you can see on a linked phone.',
      'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6'),
-    ('maya', 'Talking it through with Maya', '1:24',
-     'See how Maya uses EM, previews what she could share and chooses to keep her check-in private.',
+    ('isla', 'Talking it through with Isla', '1:24',
+     'See how Isla uses EM, previews what she could share and chooses to keep her check-in private.',
      'M20 14q2-2 2-5 0-7-10-7T2 9q0 4 4 6l-1 5 6-4h2 M8 9h.1 M12 9h.1 M16 9h.1 M16 18l5 3-1-4'),
     ('insights', 'Check-ins and weekly insights', '1:29',
      'Read a shared check-in and explore a sample week with Premium Insights. See what patterns can tell you and what to ask your child.',
@@ -92,6 +92,6 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
           <p>Use the captions menu in the player to turn English subtitles on or off.</p>
         </nav>
       </div>
-      <p class="credit">These guides use fictional families, app screens and AI narration. Maya’s conversation with EM is scripted.</p>
+      <p class="credit">These guides use fictional families, app screens and AI narration. Isla’s conversation with EM is scripted.</p>
     </main>
 {footer}""")
