@@ -149,6 +149,9 @@ class WebsiteTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(content.encode()).hexdigest(), digest, relative)
         for path in ROOT.rglob('*.html'):
             source = path.read_text()
+            if path == ROOT / 'index.html':
+                self.assertEqual(hashlib.sha256((ROOT / 'assets/home-menu.js').read_bytes()).hexdigest(), "57e910d8ce8e7c90a63f8f8430466b75e37fabdb8ae555592cca8ddbbe82b714")
+                source = source.replace('<script defer src="/assets/home-menu.js"></script>', '', 1)
             if path == ROOT / 'unsubscribe/index.html':
                 self.assertEqual(hashlib.sha256((ROOT / 'unsubscribe/token.js').read_bytes()).hexdigest(), "e5c791106e09e9c13968436244a0becaf79fc8a8e1b476137a3d3d1213f250c2")
                 source = source.replace('<script defer src="/unsubscribe/token.js"></script>', '', 1)

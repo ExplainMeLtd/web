@@ -985,10 +985,121 @@ ol {
     font-size: 13px;
   }
 }
+.menu-toggle,
+#mobile-menu {
+  display: none;
+}
 @media (max-width: 800px) {
   .nav-links {
     display: none;
   }
+  .nav .button-small {
+    margin-left: auto;
+  }
+  #mobile-menu {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  #mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 8px;
+    min-height: 48px;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+  #mobile-menu a::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    flex: none;
+    opacity: 0.65;
+  }
+  #mobile-menu a:nth-last-child(2) {
+    margin-top: 6px;
+    position: relative;
+  }
+  #mobile-menu a:nth-last-child(2)::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 auto;
+    border-top: 1px solid var(--line);
+  }
+  #mobile-menu a:nth-last-child(-n+2) {
+    font-size: 14px;
+    color: var(--soft-ink);
+  }
+  #mobile-menu a:is(:hover, :focus-visible, [aria-current]) {
+    background: var(--sage);
+    text-decoration: none;
+  }
+  @supports selector(:popover-open) {
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--ink);
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      cursor: pointer;
+    }
+    .menu-toggle path:last-child,
+    .menu-toggle:has(+ :popover-open) path:first-child {
+      display: none;
+    }
+    .menu-toggle:has(+ :popover-open) path:last-child {
+      display: block;
+    }
+    #mobile-menu:popover-open {
+      display: block;
+      position: fixed;
+      inset: 92px 40px auto auto;
+      margin: 0;
+      width: min(360px, 100% - 32px);
+      max-height: calc(100dvh - 108px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-shadow: 0 14px 36px rgba(36, 79, 75, 0.18);
+      animation: reveal-menu 160ms ease-out;
+    }
+    @media (max-width: 600px) {
+      #mobile-menu:popover-open {
+        top: 80px;
+        right: 16px;
+        max-height: calc(100dvh - 96px);
+      }
+    }
+  }
+  /* Keep links available in browsers without native popovers. */
+  @supports not selector(:popover-open) {
+    .site-header { position: static; }
+    .nav { flex-wrap: wrap; }
+    #mobile-menu { display: block; width: 100%; }
+  }
+}
+@keyframes reveal-menu {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (max-width: 800px) {
   .hero {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -1619,6 +1730,8 @@ ol {
   .container {
     width: calc(100% - 32px);
   }
+  .nav { gap: 6px; }
+  .nav .brand img { width: 78px; }
   .hero h1 {
     font-size: 39px;
   }
