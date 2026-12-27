@@ -4,6 +4,8 @@ Run from the repo root after updating the guides, captions or website navigation
 from html import escape
 from pathlib import Path
 
+from version_stylesheets import stylesheet_url
+
 guides = [
     ('getting-started', 'Getting started', '1:20',
      'Sign in with Apple, add your first child and set a PIN for Child Mode.',
@@ -62,9 +64,9 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
     <meta name="theme-color" content="#faf8f2" />
     <link rel="canonical" href="https://explainme.co.uk{url(slug)}" />
     <link rel="icon" type="image/png" href="/assets/favicon-32x32.png" />
-    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/tutorials/guides.css" />
+    <link rel="stylesheet" href="{stylesheet_url('/assets/fonts/fonts.css')}" />
+    <link rel="stylesheet" href="{stylesheet_url('/styles.css')}" />
+    <link rel="stylesheet" href="{stylesheet_url('/tutorials/guides.css')}" />
   </head>
 {header}    <main class="container guides" id="main">
       <h1>Video <em>tutorials</em></h1>

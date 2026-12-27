@@ -4,6 +4,10 @@ A lightweight, mobile-first website for ExplainMe Family, an iPhone app for ever
 
 Public routes: `/`, `/watch/`, `/tutorials/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS with local assets and native disclosures. No analytics. A local homepage script closes the mobile menu on section jumps. Only /unsubscribe/ uses a token script and an explicit POST form. Deploy the API first. Review the revised privacy wording before publication.
 
+## Stylesheet versions
+
+After editing CSS or adding a stylesheet link, run `python3 scripts/version_stylesheets.py` and commit the updated pages with the CSS. Each local stylesheet URL uses the first 12 hex characters of its SHA-256 digest. The tutorial generator uses the same helper. The pull request check flags stale versions.
+
 ## Preview and validation
 
 ```sh
