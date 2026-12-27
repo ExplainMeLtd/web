@@ -2,7 +2,7 @@
 
 A lightweight, mobile-first website for ExplainMe Family, an iPhone app for everyday reflection and family communication.
 
-Public routes: `/`, `/watch/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS only, with local assets and native FAQ disclosures. No analytics. Only /unsubscribe/ uses a small local script and an explicit POST form. Deploy the API first. Review the revised privacy wording before publication.
+Public routes: `/`, `/watch/`, `/tutorials/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS with local assets and native disclosures. No analytics. A local homepage script closes the mobile menu on section jumps. Only /unsubscribe/ uses a token script and an explicit POST form. Deploy the API first. Review the revised privacy wording before publication.
 
 ## Preview and validation
 
