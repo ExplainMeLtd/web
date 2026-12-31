@@ -43,6 +43,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue((ROOT / logo.lstrip('/')).is_file())
 
 
+    def test_linked_logos_name_the_home_destination(self):
+        for path in ROOT.rglob('index.html'):
+            with self.subTest(page=path):
+                elements = Page(path.read_text()).elements
+                for i, (tag, attrs) in enumerate(elements):
+                    if tag == 'img' and attrs.get('src') == '/assets/explainme-app-logo.png':
+                        self.assertEqual(elements[i - 1][0], 'a')
+                        self.assertEqual(elements[i - 1][1]['href'], '/')
+                        self.assertEqual(attrs.get('alt'), 'ExplainMe home')
+
     def test_watch_page_plays_locally_and_links_to_iphone_app(self):
         self.assertIn('href="/watch/"', (ROOT / 'index.html').read_text())
         source = (ROOT / 'watch/index.html').read_text()
