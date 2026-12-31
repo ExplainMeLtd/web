@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 import re
 import hashlib
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,7 +156,11 @@ class WebsiteTests(unittest.TestCase):
             if path == ROOT / 'unsubscribe/index.html':
                 self.assertEqual(hashlib.sha256((ROOT / 'unsubscribe/token.js').read_bytes()).hexdigest(), "e5c791106e09e9c13968436244a0becaf79fc8a8e1b476137a3d3d1213f250c2")
                 source = source.replace('<script defer src="/unsubscribe/token.js"></script>', '', 1)
-            self.assertNotIn('<script', source)
+            # Only inert, inline JSON-LD is exempt from the executable script check.
+            for block in re.finditer(r'<script type="application/ld\+json">([^<]*)</script>', source):
+                self.assertEqual(json.loads(block[1])['@context'], 'https://schema.org')
+                source = source.replace(block[0], '', 1)
+            self.assertNotIn('<script', source.lower())
 
 
 if __name__ == '__main__':
