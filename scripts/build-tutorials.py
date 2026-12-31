@@ -126,8 +126,11 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
           <p>{description}</p>
           <details>
             <summary>Video transcript</summary>
-{transcript}
+            <div id="transcript">
+{indent(transcript, '  ')}
+            </div>
           </details>
+          <p><a class="text-link" href="/faq/">Family check-in FAQs <span aria-hidden="true">→</span></a></p>
         </article>
         <nav class="playlist" aria-label="Video tutorials">
           <h2>All tutorials <span>6 videos</span></h2>
