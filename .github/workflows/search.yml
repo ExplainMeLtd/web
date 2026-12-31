@@ -1,0 +1,46 @@
+name: Search visibility
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate site and crawler access
+        run: python3 -m unittest discover -s tests
+      - name: Preview the public URLs on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/indexnow.py --before "$BEFORE"
+      - name: Wait for live changes and notify IndexNow
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/indexnow.py --before "$BEFORE" --submit
+      - name: Check live pages and discovery files
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/indexnow.py --check-live
+      - name: Link to private performance reports
+        if: always() && github.event_name == 'schedule'
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          Review the last complete week against the previous week.
+          * [Google Search Console](https://search.google.com/search-console?resource_id=sc-domain%3Aexplainme.co.uk) — indexed pages, clicks, impressions and queries.
+          * [Bing Webmaster Tools](https://www.bing.com/webmasters/) — sitemap coverage, clicks and impressions.
+          * Bing AI Performance — total citations, cited pages and grounding queries for Copilot and partners.
+          REPORT

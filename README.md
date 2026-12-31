@@ -33,3 +33,7 @@ Unpublished policy review material under `_review/` is excluded from Pages by `_
 - Apple standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 The badge and static QR link directly to the same app, without a tracking redirect. Plan/pricing details are shown in the app. Support: `support@explainme.co.uk`.
+
+## Search visibility
+
+See [IndexNow notifications and weekly search checks](docs/search-visibility.md).

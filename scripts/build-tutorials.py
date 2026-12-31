@@ -1,8 +1,10 @@
 """Generate static video pages from local captions, preserving script-free playback.
 Run from the repo root after updating the guides, captions or website navigation.
 """
+import json
 from html import escape
 from pathlib import Path
+from textwrap import indent
 
 from version_stylesheets import stylesheet_url
 
@@ -28,6 +30,30 @@ guides = [
 ]
 
 
+# Keep search copy separate from the short playlist labels. Dates refer to
+# publication of each video edition, not the last rebuild of its HTML page.
+search_metadata = {
+    'getting-started': (
+        'Set up family check-ins on iPhone', '2026-12-24',
+        'Set up ExplainMe Family on your iPhone. Sign in with Apple, add your first child and choose a PIN for Child Mode.'),
+    'children': (
+        'Introducing check-ins to your child', '2026-12-24',
+        'Introduce ExplainMe at a quiet moment. See how to use the faces to talk about feelings and let your child choose when to start.'),
+    'noah': (
+        'Noah’s first emotional check-in', '2026-12-24',
+        'Follow Noah through his first ExplainMe check-in in Shared Child Mode. See how he describes what felt hard and asks for a quiet break.'),
+    'teens': (
+        'Teen Trust and what parents can see', '2026-12-26',
+        'Explore Teen Trust in ExplainMe. Learn how to talk with your teen about what stays private and what you can see on a linked phone.'),
+    'isla': (
+        'How Isla keeps a teen check-in private', '2026-12-26',
+        'Watch Isla talk through her feelings with EM in ExplainMe, preview what she could share and choose to keep her check-in private.'),
+    'insights': (
+        'Understanding weekly check-in insights', '2026-12-24',
+        'Read a shared check-in and explore a sample week in ExplainMe Premium Insights. Learn how to use patterns to start a conversation with your child.'),
+}
+
+
 def url(slug):
     return '/tutorials/' if slug == 'getting-started' else f'/tutorials/{slug}/'
 
@@ -47,6 +73,20 @@ header = watch[watch.index('  <body>'):watch.index('    <main')].replace(
 footer = watch[watch.index('    <footer'):]
 for number, (slug, title, duration, description, _) in enumerate(guides, 1):
     base = f'/assets/tutorials/{slug}'
+    minutes, seconds = map(int, duration.split(':'))
+    search_title, published, search_description = search_metadata[slug]
+    video = {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        'name': title,
+        'description': search_description,
+        'thumbnailUrl': f'https://explainme.co.uk{base}.jpg',
+        'contentUrl': f'https://explainme.co.uk{base}.mp4',
+        'uploadDate': published,
+        'duration': f'PT{minutes}M{seconds}S',
+        'inLanguage': 'en-GB',
+    }
+    metadata = json.dumps(video, ensure_ascii=False, indent=2).replace('<', r'\u003c')
     cues = Path(base[1:] + '.vtt').read_text().strip().split('\n\n')[1:]
     words = [' '.join(cue.splitlines()[2:]) for cue in cues]
     transcript = '\n'.join('            <p>' + escape(' '.join(words[i:i+3])) + '</p>'
@@ -59,8 +99,11 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | ExplainMe video tutorials</title>
-    <meta name="description" content="{description}" />
+    <title>{escape(search_title)} | ExplainMe tutorials</title>
+    <script type="application/ld+json">
+{indent(metadata, '      ')}
+    </script>
+    <meta name="description" content="{escape(search_description)}" />
     <meta name="theme-color" content="#faf8f2" />
     <link rel="canonical" href="https://explainme.co.uk{url(slug)}" />
     <link rel="icon" type="image/png" href="/assets/favicon-32x32.png" />
@@ -83,8 +126,11 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
           <p>{description}</p>
           <details>
             <summary>Video transcript</summary>
-{transcript}
+            <div id="transcript">
+{indent(transcript, '  ')}
+            </div>
           </details>
+          <p><a class="text-link" href="/faq/">Family check-in FAQs <span aria-hidden="true">→</span></a></p>
         </article>
         <nav class="playlist" aria-label="Video tutorials">
           <h2>All tutorials <span>6 videos</span></h2>
