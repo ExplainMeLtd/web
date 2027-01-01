@@ -58,7 +58,7 @@ class Navigation(unittest.TestCase):
                 self.assertIn('href="/"', footer)
                 self.assertIn('alt="ExplainMe home"', footer)
                 self.assertIn('A little help finding the words.', footer)
-                self.assertIn('© 2027 ExplainMe Limited', footer)
+                self.assertIn('© 2026–2027 ExplainMe Limited', footer)
                 self.assertIn('Not a medical or emergency service.', footer)
 
     def test_section_links_target_homepage_sections(self):
