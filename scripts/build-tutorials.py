@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 from textwrap import indent
 
+from navigation import header
 from version_stylesheets import stylesheet_url
 
 guides = [
@@ -68,8 +69,6 @@ def row(guide, selected):
 
 
 watch = Path('watch/index.html').read_text()
-header = watch[watch.index('  <body>'):watch.index('    <main')].replace(
-    'href="/tutorials/"', 'href="/tutorials/" aria-current="true"', 1)
 footer = watch[watch.index('    <footer'):]
 for number, (slug, title, duration, description, _) in enumerate(guides, 1):
     base = f'/assets/tutorials/{slug}'
@@ -111,7 +110,11 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
     <link rel="stylesheet" href="{stylesheet_url('/styles.css')}" />
     <link rel="stylesheet" href="{stylesheet_url('/tutorials/guides.css')}" />
   </head>
-{header}    <main class="container guides" id="main">
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+{indent(header(url(slug)), '    ')}
+
+    <main class="container guides" id="main">
       <h1>Video <em>tutorials</em></h1>
       <p class="intro">Short guides for parents and carers. Choose a video to watch at your own pace.</p>
       <div class="library">

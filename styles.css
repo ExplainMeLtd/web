@@ -989,7 +989,13 @@ ol {
 #mobile-menu {
   display: none;
 }
-@media (max-width: 800px) {
+.nav-links a[aria-current],
+body:has(#how-it-works:target) .nav-links a[href="/#how-it-works"],
+body:has(#teen-trust:target) .nav-links a[href="/#teen-trust"] {
+  box-shadow: inset 0 -2px currentColor;
+  text-decoration: none;
+}
+@media (max-width: 980px) {
   .nav-links {
     display: none;
   }
@@ -1026,20 +1032,8 @@ ol {
     flex: none;
     opacity: 0.65;
   }
-  #mobile-menu a:nth-last-child(2) {
-    margin-top: 6px;
-    position: relative;
-  }
-  #mobile-menu a:nth-last-child(2)::before {
-    content: "";
-    position: absolute;
-    inset: -3px 0 auto;
-    border-top: 1px solid var(--line);
-  }
-  #mobile-menu a:nth-last-child(-n+2) {
-    font-size: 14px;
-    color: var(--soft-ink);
-  }
+  body:has(#how-it-works:target) #mobile-menu a[href="/#how-it-works"],
+  body:has(#teen-trust:target) #mobile-menu a[href="/#teen-trust"],
   #mobile-menu a:is(:hover, :focus-visible, [aria-current]) {
     background: var(--sage);
     text-decoration: none;

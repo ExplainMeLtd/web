@@ -5,12 +5,12 @@ from pathlib import Path
 import re
 from textwrap import indent
 
+from navigation import header
 from parent_guides import GUIDES
 from version_stylesheets import stylesheet_url
 
 SITE = 'https://explainme.co.uk'
 faq = Path('faq/index.html').read_text()
-header = faq[faq.index('  <header'):faq.index('  <main')]
 footer = faq[faq.index('  <footer'):]
 titles = {guide.slug: guide.title for guide in GUIDES}
 
@@ -54,7 +54,9 @@ def publish(path, title, description, body, kind):
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-{header}  <main class="container parents" id="main">
+{indent(header(path), '  ')}
+
+  <main class="container parents" id="main">
 {body}
   </main>
 
