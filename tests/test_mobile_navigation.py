@@ -38,10 +38,28 @@ class Navigation(unittest.TestCase):
                 button, = [a for tag, a in elements if tag == 'a' and 'button-small' in a.get('class', '')]
                 self.assertEqual(button['href'], STORE)
                 self.assertIn('Get the iPhone app', header)
-                footer = source.split('<footer')[-1]
-                for url in ('/privacy/', '/terms/'):
-                    if route != url:
-                        self.assertIn(f'href="{url}"', footer)
+
+    def test_shared_footer(self):
+        expected = {
+            'Explore': LINKS[:4],
+            'Help': LINKS[4:] + [('mailto:support@explainme.co.uk', 'Get in touch')],
+            'Legal': [('/privacy/', 'Privacy Policy'), ('/terms/', 'Terms of Use')],
+        }
+        for path in ROOT.rglob('index.html'):
+            source = path.read_text()
+            if 'class="site-header"' not in source:
+                continue
+            with self.subTest(page=path):
+                footer, = re.findall(r'<footer[^>]*>(.*?)</footer>', source, re.S)
+                groups = re.findall(r'<h2>(.*?)</h2>(.*?)</div>', footer, re.S)
+                self.assertEqual([title for title, _ in groups], list(expected))
+                for title, group in groups:
+                    self.assertEqual(re.findall(r'<a href="([^"]+)">([^<]+)</a>', group), expected[title])
+                self.assertIn('href="/"', footer)
+                self.assertIn('alt="ExplainMe home"', footer)
+                self.assertIn('A little help finding the words.', footer)
+                self.assertIn('© 2027 ExplainMe Limited', footer)
+                self.assertIn('Not a medical or emergency service.', footer)
 
     def test_section_links_target_homepage_sections(self):
         home = Page((ROOT / 'index.html').read_text())

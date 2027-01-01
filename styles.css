@@ -798,13 +798,23 @@ ol {
   margin-top: 17px;
 }
 .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 28px;
-  font-size: 13px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(60%, 660px);
+  gap: 24px;
   padding-top: 12px;
+  font-size: 14px;
+}
+.footer-links h2 {
+  font-size: 16px;
+  letter-spacing: normal;
+  margin-bottom: 10px;
+}
+.footer-links a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
 }
 .footer-bottom {
   display: flex;
@@ -872,15 +882,6 @@ ol {
   border-radius: 14px;
   margin-top: 25px;
   font-size: 13px;
-}
-.footer-grid {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  align-items: center;
-}
-.footer-grid > p {
-  font-size: 12px;
 }
 @media (min-width: 1500px) {
   .hero {
@@ -1281,15 +1282,18 @@ body:has(#teen-trust:target) .nav-links a[href="/#teen-trust"] {
   .qr-card p {
     font-size: 13px;
   }
+  .footer-top {
+    display: block;
+    padding-bottom: 30px;
+  }
   .footer-links {
-    gap: 18px;
-    font-size: 13px;
+    width: 100%;
+    margin-top: 25px;
+    padding-top: 0;
   }
   .footer-bottom {
-    gap: 25px;
-  }
-  .footer-top {
-    gap: 25px;
+    flex-direction: column;
+    gap: 8px;
   }
 }
 @media (max-width: 600px) {
@@ -1664,30 +1668,18 @@ body:has(#teen-trust:target) .nav-links a[href="/#teen-trust"] {
   .site-footer {
     padding-top: 32px;
   }
-  .footer-top {
-    display: block;
-    padding-bottom: 30px;
-  }
-  .footer-top > div > p {
-    font-size: 13px;
-    margin-top: 15px;
-  }
   .footer-links {
-    justify-content: flex-start;
-    gap: 17px 24px;
-    margin-top: 25px;
-    padding-top: 0;
-    font-size: 13px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
   }
-  .footer-bottom {
-    display: block;
-    padding-top: 19px;
+  .footer-links > div:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
   }
-  .footer-bottom p {
-    font-size: 12px;
-  }
-  .footer-bottom p + p {
-    margin-top: 8px;
+  .footer-links h2 {
+    grid-column: 1 / -1;
   }
   .mobile-break {
     display: block;
@@ -1712,12 +1704,6 @@ body:has(#teen-trust:target) .nav-links a[href="/#teen-trust"] {
   }
   .page .meta {
     font-size: 11px;
-  }
-  .footer-grid {
-    display: block;
-  }
-  .footer-grid .footer-links {
-    margin-top: 15px;
   }
 }
 @media (max-width: 360px) {
@@ -1789,11 +1775,6 @@ body:has(#teen-trust:target) .nav-links a[href="/#teen-trust"] {
 }
 .nav-links a {
   padding-block: 10px;
-}
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
 }
 
 /* Fragment navigation opens the containing native disclosure and leaves its answer below the sticky header. */

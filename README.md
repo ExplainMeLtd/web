@@ -6,7 +6,7 @@ Public routes: `/`, `/guides/`, `/faq/`, `/watch/`, `/tutorials/`, `/support/`, 
 
 ## Shared navigation
 
-Edit the menu and header in `scripts/navigation.py`, then run `python3 scripts/navigation.py` to refresh existing pages. The tutorial and parent guide generators use the same header.
+Edit the header and footer in `scripts/navigation.py`, then run `python3 scripts/navigation.py` to refresh existing pages. The tutorial and parent guide generators use the same header and footer.
 
 ## Parent guides
 
