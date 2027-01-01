@@ -73,7 +73,7 @@ FOOTER = """<footer class="site-footer">
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© 2027 ExplainMe Limited</p>
+      <p>© 2026–2027 ExplainMe Limited</p>
       <p>For everyday reflection and family communication.<br class="mobile-break" /> Not a medical or emergency service.</p>
     </div>
   </div>

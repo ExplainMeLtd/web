@@ -141,6 +141,24 @@ class WebsiteTests(unittest.TestCase):
         intro = re.search(r'<section class="hero container".*?</section>', source, re.S)[0]
         self.assertIn('href="#download"', intro)
 
+    def test_terms_include_family_and_subscription_help(self):
+        source = (ROOT / 'terms/index.html').read_text()
+        main = source.split('<main', 1)[1].split('</main>', 1)[0]
+        links = {a['href'] for tag, a in Page(main).elements if tag == 'a'}
+        for url in ('/privacy/', '/support/', 'mailto:support@explainme.co.uk',
+                    'https://support.apple.com/en-gb/118428',
+                    'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'):
+            self.assertIn(url, links)
+        for phrase in ('17249038', '18 or over', 'Teen Trust', 'Microsoft Azure',
+                       'Restore purchases', 'Delete account', 'consumer rights'):
+            self.assertIn(phrase, main, phrase)
+
+    def test_terms_offer_direct_erasure_contact(self):
+        terms = (ROOT / 'terms/index.html').read_text()
+        section = terms.split('id="delete-account"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="mailto:support@explainme.co.uk"', section)
+        self.assertIn('href="/privacy/"', section)
+
     def test_monitoring_notice(self):
         policy = (ROOT / "privacy/index.html").read_text()
         for phrase in ("22 December 2026", "IP address", "city, region and country", "90 days", "before the filters take effect",
@@ -152,7 +170,7 @@ class WebsiteTests(unittest.TestCase):
         # Update a digest only with an intentional change to that policy.
         reviewed = {
             'privacy/index.html': 'e01128086c765372dc9ad45e38e9c474b496c25ceeb471239555df6a46f3ffb0',
-            'terms/index.html': '9a146b8f60bfb4c65684a94eee7a8afbe092dd7da36ac73fa3750966eeb70b0f',
+            'terms/index.html': '63a18e260c8afcaca7c53ec083a5ee9a6d0b49b4cd36f866849d5c854ae7a62a',
         }
         for relative, digest in reviewed.items():
             source = (ROOT / relative).read_text()
