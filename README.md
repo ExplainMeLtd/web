@@ -2,7 +2,11 @@
 
 A lightweight, mobile-first website for ExplainMe Family, an iPhone app for everyday reflection and family communication.
 
-Public routes: `/`, `/watch/`, `/tutorials/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS with local assets and native disclosures. No analytics. A local homepage script closes the mobile menu on section jumps. Only /unsubscribe/ uses a token script and an explicit POST form. Deploy the API first. Review the revised privacy wording before publication.
+Public routes: `/`, `/guides/`, `/faq/`, `/watch/`, `/tutorials/`, `/support/`, `/privacy/`, `/terms/`. Static HTML/CSS with local assets and native disclosures. No analytics. A local homepage script closes the mobile menu on section jumps. Only /unsubscribe/ uses a token script and an explicit POST form. Deploy the API first. Review the revised privacy wording before publication.
+
+## Parent guides
+
+Edit the guide copy in `scripts/parent_guides.py`. Run `python3 scripts/build-parent-guides.py` from the repository root to rebuild the library, articles and sitemap entries. The generator shares the FAQ header and footer. Commit the generated pages with the source changes.
 
 ## Stylesheet versions
 
