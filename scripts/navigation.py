@@ -1,4 +1,4 @@
-"""Render the shared header into static pages without client-side JavaScript."""
+"""Render the shared header and footer into static pages without client-side JavaScript."""
 from pathlib import Path
 import re
 from textwrap import indent
@@ -44,11 +44,49 @@ def header(route):
 </header>'''
 
 
+FOOTER = """<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="/"><img src="/assets/explainme-app-logo.png" width="108" height="72" alt="ExplainMe home" /></a>
+        <p>A little help finding the words.<br />A little more understanding, together.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <div>
+          <h2>Explore</h2>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#teen-trust">Teen Trust</a>
+          <a href="/tutorials/">Tutorials</a>
+          <a href="/guides/">Parent guides</a>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <a href="/faq/">FAQs</a>
+          <a href="/support/">Support</a>
+          <a href="mailto:support@explainme.co.uk">Get in touch</a>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Use</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2027 ExplainMe Limited</p>
+      <p>For everyday reflection and family communication.<br class="mobile-break" /> Not a medical or emergency service.</p>
+    </div>
+  </div>
+</footer>"""
+
+
 if __name__ == '__main__':
     for page in ROOT.rglob('index.html'):
         source = page.read_text()
         route = '/' + page.relative_to(ROOT).as_posix().removesuffix('index.html')
         updated = re.sub(r'^( *)<header class="site-header">.*?</header>',
                          lambda match: indent(header(route), match[1]), source, flags=re.M | re.S)
+        updated = re.sub(r'^( *)<footer class="site-footer">.*?</footer>',
+                         lambda match: indent(FOOTER, match[1]), updated, flags=re.M | re.S)
         if updated != source:
             page.write_text(updated)

@@ -5,13 +5,11 @@ from pathlib import Path
 import re
 from textwrap import indent
 
-from navigation import header
+from navigation import FOOTER, header
 from parent_guides import GUIDES
 from version_stylesheets import stylesheet_url
 
 SITE = 'https://explainme.co.uk'
-faq = Path('faq/index.html').read_text()
-footer = faq[faq.index('  <footer'):]
 titles = {guide.slug: guide.title for guide in GUIDES}
 
 
@@ -60,7 +58,10 @@ def publish(path, title, description, body, kind):
 {body}
   </main>
 
-{footer}''')
+{indent(FOOTER, '  ')}
+</body>
+</html>
+''')
 
 
 cards = []

@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from textwrap import indent
 
-from navigation import header
+from navigation import FOOTER, header
 from version_stylesheets import stylesheet_url
 
 guides = [
@@ -68,8 +68,6 @@ def row(guide, selected):
           </a></li>"""
 
 
-watch = Path('watch/index.html').read_text()
-footer = watch[watch.index('    <footer'):]
 for number, (slug, title, duration, description, _) in enumerate(guides, 1):
     base = f'/assets/tutorials/{slug}'
     minutes, seconds = map(int, duration.split(':'))
@@ -145,4 +143,7 @@ for number, (slug, title, duration, description, _) in enumerate(guides, 1):
       </div>
       <p class="credit">These guides use fictional families, app screens and AI narration. Isla’s conversation with EM is scripted.</p>
     </main>
-{footer}""")
+{indent(FOOTER, '    ')}
+  </body>
+</html>
+""")
