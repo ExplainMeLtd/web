@@ -17,7 +17,7 @@ class MobileNavigation(unittest.TestCase):
                 self.assertIn('popover', menu)
                 links = elements[elements.index(('nav', menu)) + 1:]
                 self.assertEqual([a['href'] for tag, a in links if tag == 'a'], [
-                    '/#how-it-works', '/#teen-trust', '/tutorials/', '/#questions',
+                    '/#how-it-works', '/#teen-trust', '/tutorials/', '/guides/', '/#questions',
                     '/support/', '/privacy/', '/terms/'
                 ])
 
